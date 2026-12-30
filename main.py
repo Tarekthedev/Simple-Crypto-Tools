@@ -3,7 +3,7 @@ import scr.caesar as caesar
 def main():
     while True:
         prompt=input("""Willkommen bei Simple Crypto Tools! Wähle eine Aktion aus:
-          1. Caesarcode verschlüsseln | 2. - entschlüsseln | 3. - Auto Entschlüsseln | 4. Programm schließen. """)
+          1. Caesarcode verschlüsseln | 2. - entschlüsseln | 3. - auto entschlüsseln | 4. Programm schließen. """)
         
         match int(prompt):
             case 1:
@@ -19,6 +19,8 @@ def main():
                 print(caesar.auto_decoder(txt))
             case 4:
                 exit()
+            case _:
+                print("Ungültige Eingabe. Tippe eine Zahl von 1 bis 4 ein.")
 
 if __name__ == "__main__":
     main()

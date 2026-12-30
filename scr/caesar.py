@@ -34,7 +34,19 @@ def auto_decoder(txt:str) :
     """Aufgrund Häufikeiten bestimmter wörter wie 'und' 
     erkennt die Funktion welche entschlüsselung richtig ist.
     Es funktioniert dewegen nur bei langen Texten und nicht bei einzelenen Wörtern"""
-    häufige_wörter=["und","oder","in","auf","bei","dann","auch","weil","bei","ab","wird"]
+    
+    häufige_wörter=["aber", "als", "am", "an", "andere", "aus", "bis", "bin",
+"bist", "da", "das", "dass", "dem", "den", "der", "des",
+"die", "dies", "doch", "du", "durch", "ein", "eine", "einer",
+"eines", "er", "es", "etwas", "für", "gegen", "hat", "hatte",
+"haben", "hier", "ich", "im", "in", "ins", "ja", "jede",
+"jeder", "jedes", "kein", "keine", "kann", "können", "man",
+"mehr", "mein", "mit", "muss", "müssen", "nach", "nicht",
+"noch", "nur", "ob", "oder", "ohne", "sein", "seine", "sich",
+"sie", "sind", "so", "über", "um", "uns", "unter", "vom",
+"von", "vor", "war", "waren", "was", "welche", "wenn", "wer",
+"wie", "wir", "wo", "zu", "zum", "zur", "zwischen"]
+    
     alpha=string.ascii_lowercase
     alpha_dict={}
     for b in alpha:
