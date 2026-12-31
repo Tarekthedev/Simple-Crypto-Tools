@@ -1,4 +1,6 @@
 import string 
+import json
+
 abc=string.ascii_lowercase
 
 def caesarcode(buchstabe:str) -> dict: 
@@ -25,33 +27,27 @@ def codiere(text: str, buchstabe:str) -> str :
         geheim+=neu
     return geheim
 
-def decodiere(geheim:str, buchstabe:str):  
-    code = caesarcode(buchstabe)
-    decode = {v: k for k, v in code.items()}
-    return codiere(geheim, decode[buchstabe])
+def decodiere(geheim: str, buchstabe: str):
+    return codiere(geheim, abc[-abc.index(buchstabe) % 26])
 
-def auto_decoder(txt:str) :
+def auto_decoder(txt:str,lang:str="de") -> str:
     """Aufgrund Häufikeiten bestimmter wörter wie 'und' 
     erkennt die Funktion welche entschlüsselung richtig ist.
     Es funktioniert dewegen nur bei langen Texten und nicht bei einzelenen Wörtern"""
-    
-    häufige_wörter=["aber", "als", "am", "an", "andere", "aus", "bis", "bin",
-"bist", "da", "das", "dass", "dem", "den", "der", "des",
-"die", "dies", "doch", "du", "durch", "ein", "eine", "einer",
-"eines", "er", "es", "etwas", "für", "gegen", "hat", "hatte",
-"haben", "hier", "ich", "im", "in", "ins", "ja", "jede",
-"jeder", "jedes", "kein", "keine", "kann", "können", "man",
-"mehr", "mein", "mit", "muss", "müssen", "nach", "nicht",
-"noch", "nur", "ob", "oder", "ohne", "sein", "seine", "sich",
-"sie", "sind", "so", "über", "um", "uns", "unter", "vom",
-"von", "vor", "war", "waren", "was", "welche", "wenn", "wer",
-"wie", "wir", "wo", "zu", "zum", "zur", "zwischen"]
-    
+    with open("scr/häufige_wörter.json", "r", encoding="utf-8") as f:
+        data = json.load(f)
+        de_häufige_wörter = data["de"]
+        en_häufige_wörter = data["en"]
+    if lang == "de":
+        häufige_wörter = de_häufige_wörter
+    elif lang == "en":
+        häufige_wörter = en_häufige_wörter
+    else:
+        raise ValueError("Unsupported language. Please choose 'de' or 'en'.")
     alpha=string.ascii_lowercase
     alpha_dict={}
     for b in alpha:
         alpha_dict[b]=0 #füllt alpha_dict mit buchstaben
-
     for key in alpha_dict:
         ntxt=codiere(txt,key)
         for wort in häufige_wörter:

@@ -16,7 +16,8 @@ def main():
                 print(caesar.decodiere(txt,buchstabe))
             case 3:
                 txt=input("""Welchen text möchtest du auto-entschlüsseln? \nGib ihn hier ein.""")
-                print(caesar.auto_decoder(txt))
+                lang=input("Sprache des Textes (de/en): ")
+                print(caesar.auto_decoder(txt, lang))
             case 4:
                 exit()
             case _:
