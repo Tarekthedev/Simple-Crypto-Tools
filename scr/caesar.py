@@ -1,22 +1,21 @@
 import string 
 import json
 
-abc=string.ascii_lowercase
+
 
 def caesarcode(buchstabe:str) -> dict: 
-    global klar
+    abc=string.ascii_lowercase
     buchstabe=buchstabe.lower()
     i=abc.index(buchstabe)     #i ist die nummer vom buchstaben-parameter
     geheim=abc[i:]+abc[:i]   #das alphabet wird zusammengebaut.
-    code_dict={}                     #leeres wörterbuch erstellen
+    code_dict={}                    #leeres wörterbuch erstellen
     code_dict = zip(abc,geheim)       #füllt wörterbuch 
-    code_dict = dict(code_dict) | dict(zip(abc.upper(),geheim.upper()))
+    code_dict = dict(code_dict) | dict(zip(abc.upper(),geheim.upper())) #verbindet die beiden dicts (klein und großbuchstaben)
     return code_dict                 
 
 def codiere(text: str, buchstabe:str) -> str : 
     """Codiert text. 
     Beispiel codiere("Hallo","b") gibt "ibmmp" zurück"""
-    #text=text.lower()           #in kleinbuchstaben machen
     geheim=""
     codedict=caesarcode(buchstabe)
     for b in text:
@@ -28,20 +27,21 @@ def codiere(text: str, buchstabe:str) -> str :
     return geheim
 
 def decodiere(geheim: str, buchstabe: str):
+    abc=string.ascii_lowercase
     return codiere(geheim, abc[-abc.index(buchstabe) % 26])
 
 def auto_decoder(txt:str,lang:str="de") -> str:
     """Aufgrund Häufikeiten bestimmter wörter wie 'und' 
     erkennt die Funktion welche entschlüsselung richtig ist.
     Es funktioniert dewegen nur bei langen Texten und nicht bei einzelenen Wörtern"""
-    with open("scr/häufige_wörter.json", "r", encoding="utf-8") as f:
+    with open("scr/common_words.json", "r", encoding="utf-8") as f:
         data = json.load(f)
-        de_häufige_wörter = data["de"]
-        en_häufige_wörter = data["en"]
+        de_common_words = data["de"]
+        en_common_words = data["en"]
     if lang == "de":
-        häufige_wörter = de_häufige_wörter
+        common_words = de_common_words
     elif lang == "en":
-        häufige_wörter = en_häufige_wörter
+        common_words = en_common_words
     else:
         raise ValueError("Unsupported language. Please choose 'de' or 'en'.")
     alpha=string.ascii_lowercase
@@ -50,14 +50,14 @@ def auto_decoder(txt:str,lang:str="de") -> str:
         alpha_dict[b]=0 #füllt alpha_dict mit buchstaben
     for key in alpha_dict:
         ntxt=codiere(txt,key)
-        for wort in häufige_wörter:
+        for wort in common_words:
             if wort in ntxt:
                 alpha_dict[key]+=1 
             else:
                 continue
     sortiert = dict(sorted(alpha_dict.items(), key=lambda x: x[1], reverse=True)) #sortiert dict
-    return(codiere(txt,next(iter(sortiert)))) #gibt decodierten text zurück das next() Ding ist um ersten key namen von dict zu finden
-    #print(autoDeEncrypter("jcnnq fcu ku c vgzv wpf qfgt dgk cwh."))
+    return(codiere(txt,next(iter(sortiert)))) #gibt decodierten text zurück, das next() ist um den ersten key namen von dict zu finden
+    #beispiel: print(autoDeEncrypter("jcnnq fcu ku c vgzv wpf qfgt dgk cwh."))
 
 
 
