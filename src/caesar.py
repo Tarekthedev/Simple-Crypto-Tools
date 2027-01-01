@@ -34,7 +34,7 @@ def auto_decoder(txt:str,lang:str="de") -> str:
     """Aufgrund Häufikeiten bestimmter wörter wie 'und' 
     erkennt die Funktion welche entschlüsselung richtig ist.
     Es funktioniert dewegen nur bei langen Texten und nicht bei einzelenen Wörtern"""
-    with open("scr/common_words.json", "r", encoding="utf-8") as f:
+    with open("src/common_words.json", "r", encoding="utf-8") as f:
         data = json.load(f)
         de_common_words = data["de"]
         en_common_words = data["en"]
