@@ -37,17 +37,6 @@ Für die Menüauswahl gib eine Zahl von `1` bis `4` ein.
 
 Buchstaben außerhalb des englischen Alphabets sowie Leerzeichen und Satzzeichen bleiben unverändert.
 
-### Projektstruktur
-
-```text
-.
-├── main.py
-├── src/
-│   ├── caesar.py
-│   └── common_words.json
-└── tests/
-    └── test_caesar.py
-```
 
 ### Tests ausführen
 
@@ -102,17 +91,7 @@ Run the tests from the project directory:
 pytest
 ```
 
-### Project structure
 
-```text
-.
-├── main.py
-├── src/
-│   ├── caesar.py
-│   └── common_words.json
-└── tests/
-    └── test_caesar.py
-```
 
 ### License
 
