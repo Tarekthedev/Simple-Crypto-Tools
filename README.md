@@ -11,8 +11,8 @@ Ein kleines, interaktives Python-Konsolenprogramm. Aktuell unterstützt es die C
 ### Voraussetzungen
 
 - Python 3.10 oder neuer
-- pytest für die tests
-- Keine zusätzlichen Pakete erforderlich
+- Für die Tests: `pytest` (Installation: `python -m pip install pytest`)
+- Für das Programm selbst sind keine zusätzlichen Pakete erforderlich.
 
 ### Starten
 
@@ -43,7 +43,7 @@ Buchstaben außerhalb des englischen Alphabets sowie Leerzeichen und Satzzeichen
 Führe die Tests vom Projektordner aus:
 
 ```bash
-pytest
+python -m pytest
 ```
 
 ### Lizenz
@@ -59,8 +59,8 @@ A small, interactive Python command-line program. It currently supports the Caes
 ### Requirements
 
 - Python 3.10 or newer
-- pytest for the tests
-- No additional packages required
+- For the tests: `pytest` (install with `python -m pip install pytest`)
+- The application itself requires no additional packages.
 
 ### Run
 
@@ -88,7 +88,7 @@ For the menu selection, enter a number from `1` to `4`. Characters outside the E
 Run the tests from the project directory:
 
 ```bash
-pytest
+python -m pytest
 ```
 
 
